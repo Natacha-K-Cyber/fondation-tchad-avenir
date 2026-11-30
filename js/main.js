@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const body = encodeURIComponent(
                 `Nom : ${data.name}\nEmail : ${data.email}\nSujet : ${data.subject}\n\nMessage :\n${data.message}`
             );
-            window.location.href = `mailto:contact@tchadavenir.ch?subject=${subject}&body=${body}`;
+            window.location.href = `mailto:contact@tchad-avenir.ch?subject=${subject}&body=${body}`;
 
             const btn = contactForm.querySelector('button[type="submit"]');
             const orig = btn.textContent;
