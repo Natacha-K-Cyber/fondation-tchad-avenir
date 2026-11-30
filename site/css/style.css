@@ -2474,3 +2474,65 @@ a:hover { color: var(--color-primary-dark); }
     .hero--split .hero-actions { flex-direction: column; margin-top: 24px; }
     .btn-hero-don, .btn-hero-results { width: 100%; }
 }
+
+/* ==============================
+   ERGONOMIE MOBILE — MAJ 30.11.2026
+   ============================== */
+.temoignages-hint { display: none; }
+
+/* Virement : libellé au-dessus de la valeur, IBAN lisible sur une ligne */
+.don-grid > * { min-width: 0; }
+.don-detail { flex-wrap: wrap; gap: 4px 12px; }
+.don-label { flex-basis: 100%; }
+.don-iban { white-space: nowrap; font-size: 0.9rem; letter-spacing: 0.3px; }
+
+@media (max-width: 768px) {
+    /* Chiffres clés en 2×2 au lieu d'une colonne */
+    .stats-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 12px;
+        padding: 32px 16px;
+    }
+    .stat-divider { display: none; }
+    .stat-number, .stat-suffix { font-size: 2.1rem; }
+    .stat-label { font-size: 0.8rem; }
+
+    /* Témoignages : défilement horizontal au lieu d'une longue colonne */
+    .temoignages-carousel {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        margin: 0 -24px 24px;
+        padding: 0 24px 12px;
+        scroll-padding-left: 24px;
+        -webkit-overflow-scrolling: touch;
+    }
+    .temoignage-card {
+        flex: 0 0 82%;
+        scroll-snap-align: start;
+    }
+    .temoignages-hint {
+        display: block;
+        text-align: center;
+        font-size: 0.8rem;
+        opacity: 0.7;
+        margin: -8px 0 16px;
+    }
+
+    /* Actualités : date au-dessus du texte pour libérer la largeur */
+    .actu-body { flex-direction: column; gap: 10px; padding: 22px; }
+    .actu-date { display: flex; align-items: baseline; gap: 8px; text-align: left; }
+
+
+    /* Barre budget : la légende suffit, les libellés débordaient */
+    .budget-segment span { display: none; }
+}
+
+@media (max-width: 480px) {
+    /* Galerie en 2 colonnes : la page était beaucoup trop longue */
+    .galerie-grid { grid-template-columns: 1fr 1fr; gap: 8px; grid-auto-flow: dense; }
+    .galerie-item--wide { grid-column: span 2; }
+}
+
